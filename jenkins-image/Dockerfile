@@ -1,4 +1,4 @@
-FROM jenkins/jenkins:lts
+FROM jenkins/jenkins:2.580.3-lts-jdk21
 
 USER root
 
@@ -18,4 +18,4 @@ USER jenkins
 # Pipeline `post` block can run. Keep the context trait in the image so that this early
 # status is distinct for backend and frontend multibranch jobs as well.
 COPY --chown=jenkins:jenkins plugins.txt /usr/share/jenkins/ref/plugins.txt
-RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
+RUN JAVA_TOOL_OPTIONS="-Xmx256m" jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
